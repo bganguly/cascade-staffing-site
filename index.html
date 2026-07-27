@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cascade Staffing Group — Connecting Talent with Opportunity</title>
 <meta name="description" content="Cascade Staffing Group connects growing organizations with skilled professionals across direct hire, contract, and executive search.">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
 /* === TOKENS === */
 :root {
@@ -796,9 +797,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   <div class="container">
     <div class="cta-inner">
       <h2 class="cta-heading">Ready to find the right fit?</h2>
-      <form class="cta-form" onsubmit="return false;" aria-label="Contact form">
+      <form class="cta-form" id="contact-form" aria-label="Contact form" novalidate>
         <label for="email" class="sr-only">Work email</label>
-        <input class="cta-input" type="email" id="email" name="email" placeholder="Your work email" autocomplete="email">
+        <input class="cta-input" type="email" id="email" name="from_email" placeholder="Your work email" autocomplete="email" required>
         <button class="cta-submit" type="submit">Get in Touch</button>
       </form>
     </div>
@@ -849,5 +850,39 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 </footer>
 
 <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}</style>
+<script>
+  emailjs.init('YOUR_PUBLIC_KEY');
+
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = this.querySelector('#email');
+    var btn   = this.querySelector('.cta-submit');
+
+    if (!input.value || !input.validity.valid) {
+      input.focus();
+      return;
+    }
+
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', {
+      from_email: input.value,
+      reply_to:   input.value
+    })
+    .then(function () {
+      btn.textContent = 'Sent ✔';
+      input.value = '';
+      setTimeout(function () {
+        btn.textContent = 'Get in Touch';
+        btn.disabled = false;
+      }, 4000);
+    })
+    .catch(function () {
+      btn.textContent = 'Try Again';
+      btn.disabled = false;
+    });
+  });
+</script>
 </body>
 </html>
