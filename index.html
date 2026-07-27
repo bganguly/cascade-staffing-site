@@ -858,37 +858,45 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}</style>
 <script>
-  emailjs.init('YOUR_PUBLIC_KEY');
+  // Seed credentials via URL params: ?k=PUBLIC_KEY&s=SERVICE_ID&t=TEMPLATE_ID
+  // Values persist in localStorage; nothing is ever committed to source.
+  (function () {
+    var p = new URLSearchParams(location.search);
+    if (p.get('k')) localStorage.setItem('ejs_key',      p.get('k'));
+    if (p.get('s')) localStorage.setItem('ejs_service',  p.get('s'));
+    if (p.get('t')) localStorage.setItem('ejs_template', p.get('t'));
+    var key = localStorage.getItem('ejs_key');
+    if (key) emailjs.init({ publicKey: key });
+  })();
 
   document.getElementById('contact-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var input = this.querySelector('#email');
-    var btn   = this.querySelector('.cta-submit');
+    var input   = this.querySelector('#email');
+    var btn     = this.querySelector('.cta-submit');
+    var service  = localStorage.getItem('ejs_service')  || '';
+    var template = localStorage.getItem('ejs_template') || '';
+    var key      = localStorage.getItem('ejs_key')      || '';
 
-    if (!input.value || !input.validity.valid) {
-      input.focus();
+    if (!input.value || !input.validity.valid) { input.focus(); return; }
+    if (!service || !template || !key) {
+      btn.textContent = 'Not configured';
+      setTimeout(function () { btn.textContent = 'Get in Touch'; }, 3000);
       return;
     }
 
     btn.textContent = 'Sending…';
     btn.disabled = true;
 
-    emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', {
+    emailjs.send(service, template, {
       from_email: input.value,
       reply_to:   input.value
     })
     .then(function () {
       btn.textContent = 'Sent ✔';
       input.value = '';
-      setTimeout(function () {
-        btn.textContent = 'Get in Touch';
-        btn.disabled = false;
-      }, 4000);
+      setTimeout(function () { btn.textContent = 'Get in Touch'; btn.disabled = false; }, 4000);
     })
-    .catch(function () {
-      btn.textContent = 'Try Again';
-      btn.disabled = false;
-    });
+    .catch(function () { btn.textContent = 'Try Again'; btn.disabled = false; });
   });
 </script>
 </body>
