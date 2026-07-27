@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cascade Staffing Group — Connecting Talent with Opportunity</title>
+<meta name="description" content="Cascade Staffing Group connects growing organizations with skilled professionals across direct hire, contract, and executive search.">
+<style>
+/* === TOKENS === */
+:root {
+  --ink:      #1C2B3A;
+  --mid:      #5C7080;
+  --dim:      #8A9BAA;
+  --ground:   #F6F3EE;
+  --surface:  #EDE9E1;
+  --border:   #D5CECC;
+  --accent:   #C17F3B;
+  --teal:     #2A6B6B;
+  --teal-lt:  #3A8E8E;
+  --white:    #FFFFFF;
+
+  --type-display: "Didot", "Bodoni MT", "Big Caslon", "Book Antiqua", "Palatino Linotype", Georgia, serif;
+  --type-body:    "Helvetica Neue", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink:     #E4DDD3;
+    --mid:     #8AABB7;
+    --dim:     #4A6472;
+    --ground:  #0E1D2C;
+    --surface: #152232;
+    --border:  #20354A;
+    --accent:  #D4943F;
+    --teal:    #3A9494;
+    --teal-lt: #4DB5B5;
+    --white:   #1C2B3A;
+  }
+}
+
+:root[data-theme="light"] {
+  --ink:     #1C2B3A;
+  --mid:     #5C7080;
+  --dim:     #8A9BAA;
+  --ground:  #F6F3EE;
+  --surface: #EDE9E1;
+  --border:  #D5CECC;
+  --accent:  #C17F3B;
+  --teal:    #2A6B6B;
+  --teal-lt: #3A8E8E;
+  --white:   #FFFFFF;
+}
+
+:root[data-theme="dark"] {
+  --ink:     #E4DDD3;
+  --mid:     #8AABB7;
+  --dim:     #4A6472;
+  --ground:  #0E1D2C;
+  --surface: #152232;
+  --border:  #20354A;
+  --accent:  #D4943F;
+  --teal:    #3A9494;
+  --teal-lt: #4DB5B5;
+  --white:   #1C2B3A;
+}
+
+/* === RESET === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--type-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* === LAYOUT === */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* === NAV === */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: var(--ground);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+  padding: 0 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: 3px;
+}
+
+.nav-logo-name {
+  font-family: var(--type-display);
+  font-size: 1.0625rem;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.nav-logo-sub {
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.25rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.78125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mid);
+  transition: color 0.15s;
+}
+
+.nav-links a:hover { color: var(--ink); }
+
+.nav-cta {
+  display: inline-block;
+  font-family: var(--type-body);
+  font-size: 0.78125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.5rem 1.375rem;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.nav-cta:hover { opacity: 0.85; }
+
+/* === HERO === */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 62px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-word {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--type-display);
+  font-size: clamp(9rem, 24vw, 21rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+.hero-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  padding: 4rem 2rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-headline {
+  font-family: var(--type-display);
+  font-size: clamp(2.75rem, 5.5vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.07;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--teal);
+}
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding-top: 0.5rem;
+}
+
+.hero-sub {
+  font-size: 1.0625rem;
+  color: var(--mid);
+  line-height: 1.75;
+  max-width: 40ch;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.9375rem 2.125rem;
+  font-family: var(--type-body);
+  font-size: 0.84375rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn-primary:hover { opacity: 0.87; }
+
+.btn-ghost {
+  font-size: 0.84375rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: gap 0.2s;
+}
+
+.btn-ghost:hover { gap: 0.8rem; }
+
+.hero-footer {
+  border-top: 1px solid var(--border);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 2rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 1.75rem 2.5rem 1.75rem 0;
+  border-right: 1px solid var(--border);
+  margin-right: 2.5rem;
+  flex-shrink: 0;
+}
+
+.stat:last-child { border-right: none; margin-right: 0; }
+
+.stat-num {
+  font-family: var(--type-display);
+  font-size: 2.125rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.stat-label {
+  font-size: 0.71875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  line-height: 1.4;
+  max-width: 18ch;
+}
+
+/* === SECTION BASE === */
+.section { padding: 6rem 0; }
+
+.section-eyebrow {
+  display: block;
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.875rem;
+}
+
+.section-heading {
+  font-family: var(--type-display);
+  font-size: clamp(1.875rem, 3.5vw, 3.125rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.section-sub {
+  font-size: 1rem;
+  color: var(--mid);
+  line-height: 1.75;
+  max-width: 54ch;
+  margin-top: 1rem;
+}
+
+/* === SERVICES === */
+.services-section { background: var(--surface); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 3.5rem;
+  border: 1px solid var(--border);
+}
+
+.service-card {
+  background: var(--surface);
+  padding: 3rem 2.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: background 0.18s;
+}
+
+.service-card:hover { background: var(--ground); }
+
+.service-mark {
+  width: 32px;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: 0.375rem;
+}
+
+.service-title {
+  font-family: var(--type-display);
+  font-size: 1.4375rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.service-desc {
+  font-size: 0.9375rem;
+  color: var(--mid);
+  line-height: 1.72;
+  flex: 1;
+}
+
+.service-link {
+  font-size: 0.78125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  transition: gap 0.2s;
+}
+
+.service-link:hover { gap: 0.7rem; }
+
+/* === INDUSTRIES === */
+.industries-section { background: var(--ground); }
+
+.industries-layout {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 5rem;
+  align-items: start;
+  margin-top: 3.5rem;
+}
+
+.industries-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  align-self: start;
+}
+
+.industry-item {
+  background: var(--ground);
+  padding: 1.125rem 1.375rem;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: background 0.14s;
+  line-height: 1.3;
+}
+
+.industry-item:hover { background: var(--surface); }
+
+.industry-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--teal);
+  flex-shrink: 0;
+}
+
+/* === PROCESS === */
+.process-section {
+  background: var(--ink);
+}
+
+.process-section .section-heading { color: var(--ground); }
+.process-section .section-sub { color: var(--mid); }
+.process-section .section-eyebrow { color: var(--accent); }
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+  border-top: 1px solid #243546;
+  padding-top: 3rem;
+}
+
+.process-step { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.step-label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #3A5668;
+}
+
+.step-title {
+  font-family: var(--type-display);
+  font-size: 1.3125rem;
+  font-weight: 400;
+  color: var(--ground);
+  line-height: 1.2;
+}
+
+.step-desc {
+  font-size: 0.9rem;
+  color: #6A8EA0;
+  line-height: 1.7;
+}
+
+/* === CTA BAND === */
+.cta-section {
+  background: var(--teal);
+  padding: 5.5rem 0;
+}
+
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+.cta-heading {
+  font-family: var(--type-display);
+  font-size: clamp(1.625rem, 3vw, 2.625rem);
+  font-weight: 400;
+  color: #fff;
+  line-height: 1.15;
+  text-wrap: balance;
+  max-width: 18ch;
+  flex-shrink: 0;
+}
+
+.cta-form {
+  display: flex;
+  gap: 0;
+  flex: 1;
+  max-width: 500px;
+}
+
+.cta-input {
+  flex: 1;
+  padding: 0.9375rem 1.375rem;
+  font-family: var(--type-body);
+  font-size: 0.9375rem;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.28);
+  border-right: none;
+  color: #fff;
+  outline: none;
+  transition: background 0.15s;
+  min-width: 0;
+}
+
+.cta-input::placeholder { color: rgba(255,255,255,0.5); }
+.cta-input:focus { background: rgba(255,255,255,0.2); }
+
+.cta-submit {
+  padding: 0.9375rem 1.75rem;
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  font-family: var(--type-body);
+  font-size: 0.78125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cta-submit:hover { opacity: 0.87; }
+
+/* === FOOTER === */
+.footer {
+  background: var(--ink);
+  color: var(--mid);
+  padding: 4.5rem 0 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2.25fr 1fr 1fr 1fr;
+  gap: 4rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid #1E3040;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-logo {
+  font-family: var(--type-display);
+  font-size: 1.25rem;
+  color: var(--ground);
+  letter-spacing: 0.03em;
+}
+
+.footer-tagline {
+  font-size: 0.875rem;
+  color: #3A5668;
+  line-height: 1.7;
+  max-width: 34ch;
+}
+
+.footer-col h4 {
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2A4258;
+  margin-bottom: 1.125rem;
+}
+
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.625rem; }
+
+.footer-col a {
+  font-size: 0.875rem;
+  color: #4A6272;
+  transition: color 0.14s;
+}
+
+.footer-col a:hover { color: var(--ground); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 2rem;
+  font-size: 0.8125rem;
+  color: #253E52;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 960px) {
+  .hero-main { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-sub { max-width: 100%; }
+  .hero-stats { gap: 0; }
+  .stat { padding: 1.5rem 2rem 1.5rem 0; margin-right: 2rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .industries-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .industries-list { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .cta-inner { flex-direction: column; align-items: flex-start; gap: 2rem; }
+  .cta-form { width: 100%; max-width: 480px; }
+  .nav-links { display: none; }
+}
+
+@media (max-width: 600px) {
+  .hero-bg-word { display: none; }
+  .hero-stats { flex-wrap: wrap; }
+  .stat { flex: 0 0 calc(50% - 1px); border-right: none; margin-right: 0; padding-right: 0; }
+  .process-steps { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .cta-form { flex-direction: column; }
+  .cta-input { border-right: 1px solid rgba(255,255,255,0.28); border-bottom: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* === FOCUS === */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+
+<!-- =============== NAV =============== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="Cascade Staffing Group home">
+      <span class="nav-logo-name">Cascade Staffing Group</span>
+      <span class="nav-logo-sub">Connecting Talent with Opportunity</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#industries">Industries</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="nav-cta">Get Started</a>
+  </div>
+</header>
+
+<!-- =============== HERO =============== -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero-bg-word" aria-hidden="true">CASCADE</div>
+
+  <div class="hero-main">
+    <h1 class="hero-headline">
+      Your next<br>great hire is<br><em>closer than</em><br>you think.
+    </h1>
+    <div class="hero-right">
+      <p class="hero-sub">Cascade Staffing Group connects growing organizations with skilled professionals across direct hire, contract, and executive search — with precision and discretion.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Hire Talent</a>
+        <a href="#contact" class="btn-ghost">Looking for work &#8594;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-footer">
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">94%</span>
+        <span class="stat-label">Retention at 6 months</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">12</span>
+        <span class="stat-label">Days avg. to placement</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Clients served nationwide</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">8</span>
+        <span class="stat-label">Industry specializations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== SERVICES =============== -->
+<section id="services" class="section services-section">
+  <div class="container">
+    <span class="section-eyebrow">What we offer</span>
+    <h2 class="section-heading">Staffing solutions for<br>every engagement model</h2>
+    <p class="section-sub">Whether you need a permanent hire, a short-term specialist, or a confidential executive search, we move with the urgency your business demands.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-mark" aria-hidden="true"></div>
+        <h3 class="service-title">Direct Hire</h3>
+        <p class="service-desc">Full-cycle recruiting for permanent positions. We source, screen, and present candidates who are ready to commit — matched to your culture as much as your job description.</p>
+        <a href="#contact" class="service-link">Start a search &#8594;</a>
+      </div>
+      <div class="service-card">
+        <div class="service-mark" aria-hidden="true"></div>
+        <h3 class="service-title">Contract &amp; Temp</h3>
+        <p class="service-desc">On-demand professionals for project-based work, seasonal surges, or coverage gaps. Deployed fast, vetted thoroughly — you pay only for the time you need.</p>
+        <a href="#contact" class="service-link">Get coverage &#8594;</a>
+      </div>
+      <div class="service-card">
+        <div class="service-mark" aria-hidden="true"></div>
+        <h3 class="service-title">Executive Search</h3>
+        <p class="service-desc">Retained search for VP-level and above, conducted with discretion. We surface leaders the open market doesn't reach and manage the process end to end.</p>
+        <a href="#contact" class="service-link">Explore retained search &#8594;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== INDUSTRIES =============== -->
+<section id="industries" class="section industries-section">
+  <div class="container">
+    <div class="industries-layout">
+      <div>
+        <span class="section-eyebrow">Where we work</span>
+        <h2 class="section-heading">Deep expertise across<br>high-demand sectors</h2>
+        <p class="section-sub">Our recruiters specialize by industry — not by requisition volume. That means faster shortlists and candidates who already speak your language.</p>
+      </div>
+      <div class="industries-list" role="list">
+        <div class="industry-item" role="listitem"><span class="industry-dot" aria-hidden="true"></span>Healthcare &amp; Life Sciences</div>
+        <div class="industry-item" role="listitem"><span class="industry-dot" aria-hidden="true"></span>Technology &amp; SaaS</div>
+        <div class="industry-item" role="listitem"><span class="industry-dot" aria-hidden="true"></span>Finance &amp; Accounting</div>
+        <div class="industry-item" role="listitem"><span class="industry-dot" aria-hidden="true"></span>Manufacturing &amp; Logistics</div>
+        <div class="industry-item" role="listitem"><span class="industry-dot" aria-hidden="true"></span>Professional Services</div>
+        <div class="industry-item" role="listitem"><span class="industry-dot" aria-hidden="true"></span>Engineering &amp; Infrastructure</div>
+        <div class="industry-item" role="listitem"><span class="industry-dot" aria-hidden="true"></span>Retail &amp; Consumer</div>
+        <div class="industry-item" role="listitem"><span class="industry-dot" aria-hidden="true"></span>Government &amp; Nonprofit</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== PROCESS =============== -->
+<section id="process" class="section process-section">
+  <div class="container">
+    <span class="section-eyebrow">How we work</span>
+    <h2 class="section-heading">A process built for<br>speed without shortcuts</h2>
+    <p class="section-sub">Every engagement follows the same four steps — adapted to your timeline and your definition of the right hire.</p>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <span class="step-label">Discovery</span>
+        <h3 class="step-title">We learn the role</h3>
+        <p class="step-desc">We start beyond the job description — understanding culture, team dynamics, growth trajectory, and the real reason the position is open.</p>
+      </div>
+      <div class="process-step">
+        <span class="step-label">Sourcing</span>
+        <h3 class="step-title">We activate our network</h3>
+        <p class="step-desc">We run targeted outreach — active and passive. Most of our best placements come from candidates who weren't actively looking.</p>
+      </div>
+      <div class="process-step">
+        <span class="step-label">Screening</span>
+        <h3 class="step-title">We filter before you review</h3>
+        <p class="step-desc">Every candidate is interviewed and assessed before they reach you. We present a shortlist of three to five people, not a pile of resumes.</p>
+      </div>
+      <div class="process-step">
+        <span class="step-label">Placement</span>
+        <h3 class="step-title">We see it through</h3>
+        <p class="step-desc">We manage offer negotiation and onboarding, then check in at 30, 60, and 90 days to confirm the fit holds both ways.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== CONTACT =============== -->
+<section id="contact" class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <h2 class="cta-heading">Ready to find the right fit?</h2>
+      <form class="cta-form" onsubmit="return false;" aria-label="Contact form">
+        <label for="email" class="sr-only">Work email</label>
+        <input class="cta-input" type="email" id="email" name="email" placeholder="Your work email" autocomplete="email">
+        <button class="cta-submit" type="submit">Get in Touch</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- =============== FOOTER =============== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Cascade Staffing Group</div>
+        <p class="footer-tagline">Connecting growing organizations with the professionals who move them forward. Serving clients nationwide since 2014.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Direct Hire</a></li>
+          <li><a href="#services">Contract &amp; Temp</a></li>
+          <li><a href="#services">Executive Search</a></li>
+          <li><a href="#contact">Get Started</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <ul>
+          <li><a href="#industries">Healthcare</a></li>
+          <li><a href="#industries">Technology</a></li>
+          <li><a href="#industries">Finance</a></li>
+          <li><a href="#industries">Manufacturing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Cascade Staffing Group. All rights reserved.</span>
+      <span>cascadestaffinggroup.com</span>
+    </div>
+  </div>
+</footer>
+
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}</style>
+</body>
+</html>
